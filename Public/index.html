@@ -4,578 +4,423 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#080808">
 <title>HYPER DOWNLOADER</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-:root{
- --bg:#080808;
- --card:#151515;
- --red:#ed1830;
- --muted:#929292;
- --border:#292929;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-body{
- background:var(--bg);
- color:#fff;
- font-family:Arial, sans-serif;
- min-height:100vh;
- overflow-x:hidden;
+:root {
+  --bg: #080808;
+  --card: #141414;
+  --red: #ff3030;
+  --muted: #999;
+  --border: #292929;
 }
 
-button,a{font:inherit}
-
-#splash{
- position:fixed;
- inset:0;
- z-index:1000;
- background:#080808;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- transition:.5s;
+body {
+  background: var(--bg);
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-.logo{
- width:85px;
- height:85px;
- border-radius:25px;
- background:linear-gradient(145deg,#ff4050,#c90020);
- display:grid;
- place-items:center;
- font-size:39px;
- font-weight:900;
- box-shadow:0 0 45px #ed183044;
+header {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
 }
 
-.splash-title{
- margin-top:20px;
- font-size:23px;
- font-weight:bold;
+.brand {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
 
-.loader{
- width:125px;
- height:4px;
- background:#252525;
- border-radius:10px;
- overflow:hidden;
- margin-top:25px;
+.brand span {
+  color: var(--red);
 }
 
-.loader:after{
- content:"";
- display:block;
- width:40%;
- height:100%;
- background:var(--red);
- animation:load 1s infinite ease-in-out;
+.status {
+  color: #55db8b;
+  font-size: 12px;
 }
 
-@keyframes load{
- from{transform:translateX(-100%)}
- to{transform:translateX(350%)}
+main {
+  max-width: 520px;
+  margin: 65px auto;
+  padding: 20px;
 }
 
-header{
- padding:19px 22px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #222;
+.hero {
+  text-align: center;
+  margin-bottom: 35px;
 }
 
-.brand{
- display:flex;
- align-items:center;
- gap:11px;
- font-size:17px;
- font-weight:800;
- letter-spacing:1px;
+.logo {
+  width: 76px;
+  height: 76px;
+  border-radius: 23px;
+  background: linear-gradient(135deg,#ff4444,#9c0000);
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  font-weight: bold;
+  margin: 0 auto 22px;
+  box-shadow: 0 0 35px #ff303044;
 }
 
-.brand-icon{
- width:38px;
- height:38px;
- border-radius:12px;
- background:var(--red);
- display:grid;
- place-items:center;
- font-size:20px;
+h1 {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -1px;
 }
 
-.version{
- font-size:10px;
- color:#aaa;
- border:1px solid #333;
- padding:5px 9px;
- border-radius:20px;
+h1 span {
+  color: var(--red);
 }
 
-main{
- width:min(680px,92%);
- margin:55px auto 35px;
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 12px;
+  line-height: 1.6;
 }
 
-.hero{text-align:center;margin-bottom:42px}
-
-.hero .logo{
- margin:auto;
- width:78px;
- height:78px;
- font-size:35px;
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
 }
 
-.hero h1{
- font-size:clamp(29px,7vw,43px);
- letter-spacing:-1.8px;
- margin-top:29px;
+.label {
+  font-size: 13px;
+  color: #ccc;
+  margin-bottom: 13px;
+  display: block;
 }
 
-.hero h1 span{color:var(--red)}
-
-.hero p{
- color:var(--muted);
- line-height:1.8;
- margin-top:17px;
- font-size:14px;
+.input-wrap {
+  display: flex;
+  align-items: center;
+  background: #090909;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  padding: 0 13px;
 }
 
-.panel{
- background:linear-gradient(145deg,#171717,#101010);
- border:1px solid #303030;
- border-radius:27px;
- padding:22px;
- box-shadow:0 15px 45px #0008;
+.input-wrap:focus-within {
+  border-color: var(--red);
 }
 
-.input-wrap{
- display:flex;
- align-items:center;
- background:#202020;
- border:1px solid #343434;
- border-radius:17px;
- padding:5px;
+.input-wrap span {
+  color: var(--red);
+  font-size: 20px;
 }
 
-.input-wrap input{
- width:100%;
- min-width:0;
- background:transparent;
- border:0;
- outline:0;
- padding:14px 12px;
- color:white;
- font-size:14px;
+input {
+  width: 100%;
+  height: 55px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 14px;
+  padding: 0 10px;
 }
 
-.paste{
- background:#333;
- border:0;
- color:#fff;
- padding:13px 15px;
- border-radius:13px;
- cursor:pointer;
+input::placeholder {
+  color: #777;
 }
 
-.download-btn{
- width:100%;
- margin-top:20px;
- padding:19px;
- border:0;
- border-radius:16px;
- color:white;
- font-weight:bold;
- font-size:16px;
- background:linear-gradient(110deg,#ff3446,#d40020);
- cursor:pointer;
- box-shadow:0 8px 25px #e0003030;
- transition:.2s;
+button {
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-.download-btn:active{transform:scale(.98)}
-.download-btn:disabled{opacity:.6;cursor:wait}
-
-.status{
- background:#202020;
- border:1px solid #303030;
- border-radius:15px;
- padding:17px;
- margin-top:17px;
- color:#aaa;
- font-size:13px;
- line-height:1.6;
+.main-btn {
+  width: 100%;
+  height: 53px;
+  margin-top: 16px;
+  background: linear-gradient(100deg,#ff4141,#c90000);
+  color: white;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: .2s;
 }
 
-.result{
- display:none;
- background:#1c1c1c;
- border:1px solid #303030;
- border-radius:18px;
- padding:20px;
- margin-top:17px;
+.main-btn:active {
+  transform: scale(.97);
 }
 
-.result.show{display:block}
-.result h3{font-size:16px;margin-bottom:9px}
-.result p{color:#aaa;font-size:13px;line-height:1.6}
-
-.save-btn{
- display:block;
- text-align:center;
- text-decoration:none;
- background:var(--red);
- color:white;
- font-weight:bold;
- padding:15px;
- border-radius:13px;
- margin-top:16px;
+.main-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
 
-.platform-title{
- margin:53px 0 20px;
- font-size:13px;
- letter-spacing:2px;
- color:#999;
+#result {
+  display: none;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #090909;
+  border: 1px solid var(--border);
 }
 
-.platforms{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:13px;
+.result-title {
+  font-weight: bold;
+  margin-bottom: 8px;
 }
 
-.platform{
- min-height:115px;
- background:#151515;
- border:1px solid #292929;
- border-radius:20px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- gap:13px;
- color:#aaa;
- font-size:13px;
+.message {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
-.platform .symbol{
- font-size:25px;
- color:white;
- font-weight:bold;
+.download-btn {
+  display: none;
+  width: 100%;
+  margin-top: 15px;
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 10px;
+  background: #19a65b;
+  color: white;
+  font-weight: bold;
 }
 
-.features{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:17px;
- color:#888;
- font-size:11px;
- margin:38px 0;
+.spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #ffffff55;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
 }
 
-footer{
- border-top:1px solid #242424;
- text-align:center;
- padding:25px 15px;
- color:#777;
- font-size:12px;
- line-height:2;
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
-footer strong{color:#eee}
-footer span{color:var(--red)}
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
 
-@media(max-width:400px){
- .panel{padding:15px}
- .platforms{gap:9px}
- .platform{min-height:100px}
- .paste{padding:12px 10px}
+.feature {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 16px;
+}
+
+.feature b {
+  font-size: 14px;
+}
+
+.feature p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  margin-top: 45px;
+  line-height: 2;
+}
+
+footer span {
+  color: var(--red);
+}
+
+@media(max-width:380px) {
+  h1 { font-size: 27px; }
+  main { margin-top: 40px; }
 }
 </style>
 </head>
 
 <body>
 
-<div id="splash">
- <div class="logo">H↓</div>
- <div class="splash-title">HYPER DOWNLOADER</div>
- <div class="loader"></div>
- <p style="color:#777;font-size:12px;margin-top:17px">
-  Preparing your experience...
- </p>
-</div>
-
 <header>
- <div class="brand">
-  <div class="brand-icon">H↓</div>
-  HYPER DOWNLOADER
- </div>
- <div class="version">V 1.0.0</div>
+  <div class="brand">HYPER<span>.</span></div>
+  <div class="status">● SYSTEM ONLINE</div>
 </header>
 
 <main>
 
-<section class="hero">
- <div class="logo">H↓</div>
- <h1>Download <span>Anything.</span></h1>
- <p>
-  Your videos. Your downloads.<br>
-  One place for supported video links.
- </p>
-</section>
+  <section class="hero">
+    <div class="logo">H</div>
+    <h1>HYPER <span>DOWNLOADER</span></h1>
+    <p>Paste your video link and check whether it's supported for downloading.</p>
+  </section>
 
-<section class="panel">
+  <section class="panel">
+    <label class="label">PASTE YOUR VIDEO URL</label>
 
- <form id="downloadForm">
+    <div class="input-wrap">
+      <span>↗</span>
+      <input
+        id="videoUrl"
+        type="url"
+        placeholder="https://example.com/video.mp4"
+        autocomplete="url"
+      >
+    </div>
 
-  <div class="input-wrap">
-   <input
-    id="videoUrl"
-    type="url"
-    placeholder="Paste your video link here..."
-    required
-   >
-   <button type="button" class="paste" id="pasteBtn">
-    PASTE
-   </button>
-  </div>
+    <button class="main-btn" id="checkBtn" onclick="checkVideo()">
+      CHECK VIDEO →
+    </button>
 
-  <button class="download-btn" id="submitBtn" type="submit">
-   ↓ &nbsp; GET DOWNLOAD
-  </button>
+    <div id="result">
+      <div class="result-title" id="resultTitle"></div>
+      <div class="message" id="resultMessage"></div>
 
- </form>
+      <a id="downloadBtn" class="download-btn" href="#">
+        ↓ DOWNLOAD VIDEO
+      </a>
+    </div>
+  </section>
 
- <div class="status" id="status">
-  Official or authorized download support required.
- </div>
+  <section class="features">
+    <div class="feature">
+      <b>⚡ Fast</b>
+      <p>Direct video streaming</p>
+    </div>
 
- <div class="result" id="result">
-  <h3 id="platformName">Video detected</h3>
-  <p id="resultMessage"></p>
+    <div class="feature">
+      <b>🔒 Secure</b>
+      <p>URL validation</p>
+    </div>
 
-  <a
-   id="downloadLink"
-   class="save-btn"
-   href="#"
-   style="display:none"
-  >
-   ↓ DOWNLOAD VIDEO
-  </a>
- </div>
+    <div class="feature">
+      <b>📱 Mobile Ready</b>
+      <p>Responsive interface</p>
+    </div>
 
-</section>
+    <div class="feature">
+      <b>🎬 Direct Links</b>
+      <p>Supported video formats</p>
+    </div>
+  </section>
 
-<h3 class="platform-title">SUPPORTED PLATFORMS</h3>
-
-<section class="platforms">
-
- <div class="platform">
-  <div class="symbol">▶</div>
-  YouTube
- </div>
-
- <div class="platform">
-  <div class="symbol">◎</div>
-  Instagram
- </div>
-
- <div class="platform">
-  <div class="symbol">▧</div>
-  Pinterest
- </div>
-
- <div class="platform">
-  <div class="symbol">f</div>
-  Facebook
- </div>
-
- <div class="platform">
-  <div class="symbol">𝕏</div>
-  Twitter / X
- </div>
-
- <div class="platform">
-  <div class="symbol">＋</div>
-  Others
- </div>
-
-</section>
-
-<div class="features">
- <span>✓ CLEAN UI</span>
- <span>✓ MOBILE FRIENDLY</span>
- <span>✓ SIMPLE & FAST</span>
-</div>
+  <footer>
+    HYPER DOWNLOADER © 2026<br>
+    MADE WITH <span>♥</span> BY @ROMAAN.X0
+  </footer>
 
 </main>
 
-<footer>
- HYPER DOWNLOADER © 2026<br>
- Designed with <span>♥</span> by
- <strong>BY @ROMAAN.X0</strong>
-</footer>
-
 <script>
-const form = document.getElementById("downloadForm");
 const input = document.getElementById("videoUrl");
-const submitBtn = document.getElementById("submitBtn");
-const statusBox = document.getElementById("status");
+const button = document.getElementById("checkBtn");
 const result = document.getElementById("result");
-const platformName = document.getElementById("platformName");
+const resultTitle = document.getElementById("resultTitle");
 const resultMessage = document.getElementById("resultMessage");
-const downloadLink = document.getElementById("downloadLink");
+const downloadBtn = document.getElementById("downloadBtn");
 
-function showStatus(message, type="normal"){
- statusBox.textContent = message;
- statusBox.style.color =
-  type === "good" ? "#6ee7a0" :
-  type === "error" ? "#ff707d" : "#aaa";
+async function checkVideo() {
+  const url = input.value.trim();
+
+  result.style.display = "block";
+  downloadBtn.style.display = "none";
+
+  if (!url) {
+    showResult("URL REQUIRED", "Please paste a video URL first.");
+    return;
+  }
+
+  try {
+    const parsed = new URL(url);
+
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error("Invalid URL");
+    }
+  } catch {
+    showResult("INVALID URL", "Please enter a valid HTTP or HTTPS link.");
+    return;
+  }
+
+  button.disabled = true;
+  button.innerHTML = '<span class="spinner"></span> CHECKING...';
+
+  try {
+    const response = await fetch("/api/resolve", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ url })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Unable to check URL");
+    }
+
+    if (data.downloadable) {
+      showResult(
+        "✓ VIDEO DETECTED",
+        "Platform: " + data.platform +
+        ". Supported direct video link detected."
+      );
+
+      downloadBtn.href =
+        "/api/download?url=" + encodeURIComponent(url);
+
+      downloadBtn.style.display = "block";
+
+    } else {
+      showResult(
+        data.platform.toUpperCase(),
+        data.message
+      );
+    }
+
+  } catch (error) {
+    showResult("ERROR", error.message || "Something went wrong.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "CHECK VIDEO →";
+  }
 }
 
-function hideResult(){
- result.classList.remove("show");
- downloadLink.style.display="none";
- downloadLink.removeAttribute("href");
+function showResult(title, message) {
+  result.style.display = "block";
+  resultTitle.textContent = title;
+  resultMessage.textContent = message;
 }
 
-function validHttpUrl(value){
- try{
-  const u = new URL(value);
-  return u.protocol === "http:" || u.protocol === "https:";
- }catch{
-  return false;
- }
-}
-
-// Paste button
-document.getElementById("pasteBtn").addEventListener("click", async()=>{
- try{
-  const value = await navigator.clipboard.readText();
-  if(value){
-   input.value = value.trim();
-   showStatus("Link pasted successfully.","good");
-  }else{
-   showStatus("Clipboard is empty.","error");
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    checkVideo();
   }
- }catch{
-  input.focus();
-  showStatus("Please paste your link manually.");
- }
 });
 
-// Download form
-form.addEventListener("submit", async(e)=>{
- e.preventDefault();
-
- const url = input.value.trim();
-
- hideResult();
-
- if(!validHttpUrl(url)){
-  showStatus("Please enter a valid HTTP or HTTPS link.","error");
-  return;
- }
-
- submitBtn.disabled=true;
- submitBtn.textContent="⏳ CHECKING LINK...";
- showStatus("Checking your video link...");
-
- // Safety timeout: do not leave loading stuck forever
- const controller = new AbortController();
- const timeout = setTimeout(()=>controller.abort(),15000);
-
- try{
-
-  const response = await fetch("/api/resolve",{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json"
-   },
-   body:JSON.stringify({url}),
-   signal:controller.signal
-  });
-
-  const data = await response.json();
-
-  if(!response.ok || !data.success){
-   throw new Error(data.message || "Request failed.");
-  }
-
-  platformName.textContent =
-   (data.platform || "Video") + " detected";
-
-  resultMessage.textContent =
-   data.message || "Link checked successfully.";
-
-  result.classList.add("show");
-
-  if(data.downloadable === true){
-
-   downloadLink.href = url;
-   downloadLink.setAttribute("download","hyper-video");
-   downloadLink.style.display="block";
-
-   showStatus(
-    "Direct video link detected. Tap Download Video to save it.",
-    "good"
-   );
-
-  }else{
-
-   showStatus(
-    data.message || "Authorized download support required."
-   );
-
-  }
-
- }catch(error){
-
-  if(error.name === "AbortError"){
-   showStatus(
-    "Request timed out. Please try again.",
-    "error"
-   );
-  }else{
-   showStatus(
-    error.message || "Something went wrong.",
-    "error"
-   );
-  }
-
- }finally{
-
-  clearTimeout(timeout);
-  submitBtn.disabled=false;
-  submitBtn.textContent="↓  GET DOWNLOAD";
-
- }
-
+input.addEventListener("input", () => {
+  result.style.display = "none";
 });
-
-// Hide splash screen
-window.addEventListener("load",()=>{
- setTimeout(()=>{
-  const splash=document.getElementById("splash");
-  splash.style.opacity="0";
-  setTimeout(()=>splash.remove(),500);
- },900);
-});
-
-// Fallback if page loading event is delayed
-setTimeout(()=>{
- const splash=document.getElementById("splash");
- if(splash){
-  splash.remove();
- }
-},5000);
-
 </script>
 
 </body>
