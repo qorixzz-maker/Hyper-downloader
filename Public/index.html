@@ -535,16 +535,28 @@ button.onclick=async()=>{
 
   result.classList.add("show");
 
-  if(data.downloadable===true){
+  
+if(data.downloadable === true){
 
-   downloadLink.href=parsed.href;
-   downloadLink.style.display="block";
-   downloadLink.textContent="OPEN VIDEO / SAVE ↓";
+  downloadLink.href = parsed.href;
+  downloadLink.removeAttribute("target");
+  downloadLink.setAttribute("download", "hyper-video");
+  downloadLink.style.display = "block";
+  downloadLink.textContent = "↓ DOWNLOAD VIDEO";
 
-   showStatus(
-    "Direct video link detected. Browser download depends on source permissions.",
+  showStatus(
+    "Direct video detected! Tap DOWNLOAD VIDEO to save it.",
     "good"
-   );
+  );
+
+} else {
+
+  showStatus(
+    data.message || "Authorized integration required."
+  );
+
+}
+
 
   }else{
 
